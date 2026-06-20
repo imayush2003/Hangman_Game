@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Neon Hangman: Words Edition</title>
+  <meta name="description" content="A premium, neon-themed Hangman word guessing game with partially completed words and offline PWA capability.">
+  <meta name="theme-color" content="#0a0a1a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated background layers -->
+  <div class="bg-layer">
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+    <canvas id="particle-canvas"></canvas>
+  </div>
+
+  <!-- Phone Shell -->
+  <div class="android-shell">
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span id="status-bar-time">12:00</span>
+      <div class="status-bar-right">
+        <svg class="status-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        <svg class="status-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+      </div>
+    </div>
+
+    <!-- App Container -->
+    <main class="app-container">
+
+      <!-- ===== SPLASH SCREEN ===== -->
+      <section id="screen-splash" class="app-screen active">
+        <div class="splash-content">
+          <!-- Animated Logo -->
+          <div class="logo-wrap">
+            <div class="logo-outer-ring"></div>
+            <div class="logo-inner">
+              <svg viewBox="0 0 100 100" class="logo-svg">
+                <line x1="20" y1="88" x2="80" y2="88" stroke="url(#grad1)" stroke-width="5" stroke-linecap="round"/>
+                <line x1="35" y1="88" x2="35" y2="15" stroke="url(#grad2)" stroke-width="4" stroke-linecap="round"/>
+                <line x1="35" y1="15" x2="68" y2="15" stroke="url(#grad2)" stroke-width="4" stroke-linecap="round"/>
+                <line x1="45" y1="15" x2="35" y2="35" stroke="url(#grad2)" stroke-width="3" stroke-linecap="round"/>
+                <line x1="68" y1="15" x2="68" y2="28" stroke="url(#grad1)" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="68" cy="36" r="8" stroke="#39ff14" stroke-width="3" fill="none" class="logo-head"/>
+                <line x1="68" y1="44" x2="68" y2="62" stroke="#ff007f" stroke-width="3" stroke-linecap="round"/>
+                <line x1="68" y1="50" x2="56" y2="42" stroke="#ff007f" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="68" y1="50" x2="80" y2="42" stroke="#ff007f" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="68" y1="62" x2="58" y2="76" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="68" y1="62" x2="78" y2="76" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ff007f"/><stop offset="100%" stop-color="#ff6b6b"/>
+                  </linearGradient>
+                  <linearGradient id="grad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#0070ff"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+
+          <h1 class="title-main">
+            <span class="title-neon">NEON</span>
+            <span class="title-hangman">HANGMAN</span>
+          </h1>
+          <p class="subtitle">GUESS THE WORD &bull; SAVE THE MAN</p>
+
+          <!-- Options -->
+          <div class="glass-card options-card">
+            <div class="card-shine"></div>
+            <div class="option-row">
+              <label for="select-category">CATEGORY</label>
+              <select id="select-category">
+                <option value="ALL">🌐 All Categories</option>
+                <option value="Technology">💻 Technology</option>
+                <option value="Animals">🐾 Animals</option>
+                <option value="Food & Cooking">🍳 Food & Cooking</option>
+                <option value="Science">🔬 Science</option>
+                <option value="Space">🚀 Space</option>
+                <option value="Geography">🌍 Geography</option>
+                <option value="History">🏛️ History</option>
+                <option value="Medicine">🩺 Medicine</option>
+                <option value="General">📚 General</option>
+              </select>
+            </div>
+            <div class="option-row">
+              <label>DIFFICULTY</label>
+              <div class="segmented-control">
+                <button type="button" class="segment-btn active" data-difficulty="easy">Easy</button>
+                <button type="button" class="segment-btn" data-difficulty="medium">Medium</button>
+                <button type="button" class="segment-btn" data-difficulty="hard">Hard</button>
+                <button type="button" class="segment-btn" data-difficulty="advanced">Pro</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-start" class="btn btn-primary">
+            <span class="btn-text">START GAME</span>
+            <span class="btn-shine"></span>
+          </button>
+
+          <div class="stats-overview glass-card">
+            <div class="card-shine"></div>
+            <div class="stat-block">
+              <span class="stat-value" id="stats-high-score">0</span>
+              <span class="stat-label">HIGH SCORE</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-block">
+              <span class="stat-value" id="stats-max-streak">0</span>
+              <span class="stat-label">BEST STREAK</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== GAMEPLAY SCREEN ===== -->
+      <section id="screen-game" class="app-screen">
+        <header class="game-header">
+          <button id="btn-home" class="icon-btn" aria-label="Home">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+          </button>
+          <div class="game-info-center">
+            <span class="game-category-badge" id="game-category">General</span>
+            <span class="game-level-tag">LVL <span id="game-level">1</span></span>
+          </div>
+          <button id="btn-sound" class="icon-btn" aria-label="Toggle Sound">
+            <svg id="sound-on-icon" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            <svg id="sound-off-icon" viewBox="0 0 24 24" width="22" height="22" class="hidden"><path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.21.05-.42.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+          </button>
+        </header>
+
+        <!-- Score Strip -->
+        <div class="score-strip glass-card">
+          <div class="card-shine"></div>
+          <div class="score-item">
+            <span class="score-val" id="game-score">000</span>
+            <span class="score-lbl">SCORE</span>
+          </div>
+          <div class="score-divider"></div>
+          <div class="score-item">
+            <span class="score-val highlight" id="game-streak">0</span>
+            <span class="score-lbl">STREAK</span>
+          </div>
+          <div class="score-divider"></div>
+          <div class="score-item">
+            <div class="lives-indicator" id="game-lives"></div>
+            <span class="score-lbl">LIVES</span>
+          </div>
+        </div>
+
+        <!-- Main Game Area -->
+        <div class="game-main-area">
+          <!-- Hangman SVG -->
+          <div class="hangman-card">
+            <div class="hangman-glow"></div>
+            <svg id="hangman-svg" viewBox="0 0 100 120">
+              <path class="scaffold" d="M15,110 L85,110" />
+              <path class="scaffold" d="M30,110 L30,15 L70,15" />
+              <line class="scaffold" x1="30" y1="35" x2="50" y2="15" />
+              <line class="scaffold" x1="70" y1="15" x2="70" y2="30" />
+              <line id="hang-rope" class="hangman-part" x1="70" y1="30" x2="70" y2="40" />
+              <circle id="hang-head" class="hangman-part head" cx="70" cy="48" r="8" />
+              <line id="hang-torso" class="hangman-part body" x1="70" y1="56" x2="70" y2="78" />
+              <line id="hang-leftarm" class="hangman-part body" x1="70" y1="62" x2="56" y2="52" />
+              <line id="hang-rightarm" class="hangman-part body" x1="70" y1="62" x2="84" y2="52" />
+              <line id="hang-leftleg" class="hangman-part limb" x1="70" y1="78" x2="58" y2="95" />
+              <line id="hang-rightleg" class="hangman-part limb" x1="70" y1="78" x2="82" y2="95" />
+            </svg>
+          </div>
+
+          <!-- Word Display -->
+          <div class="word-section">
+            <div class="word-letters" id="word-container"></div>
+            <div class="word-partial-tag">
+              <span class="tag-dot"></span> Some letters revealed
+            </div>
+          </div>
+
+          <!-- Hint -->
+          <div class="hint-container">
+            <button id="btn-hint" class="btn btn-hint-action">💡 SHOW HINT</button>
+            <div id="hint-text" class="hint-text hidden"></div>
+          </div>
+        </div>
+
+        <!-- Keyboard -->
+        <footer class="keyboard-area">
+          <div class="keyboard" id="onscreen-keyboard"></div>
+        </footer>
+      </section>
+
+      <!-- ===== GAME OVER SCREEN ===== -->
+      <section id="screen-gameover" class="app-screen">
+        <div class="result-container">
+          <div class="result-icon-wrap">
+            <div class="result-icon-ring"></div>
+            <div class="result-badge" id="result-status-badge">🏆 WINNER</div>
+          </div>
+
+          <h2 id="result-title" class="result-title">LEVEL COMPLETE!</h2>
+          <p class="result-subtitle" id="result-message">You saved the man!</p>
+
+          <div class="glass-card result-word-card">
+            <div class="card-shine"></div>
+            <div class="result-word-label">THE WORD WAS</div>
+            <div class="result-word-value" id="result-correct-word">ALGORITHM</div>
+            <div class="result-word-desc" id="result-word-definition">A step-by-step set of operations.</div>
+          </div>
+
+          <div class="glass-card milestones-card">
+            <div class="card-shine"></div>
+            <div class="milestone-row">
+              <span>Points Earned</span>
+              <span class="text-green" id="result-points-gained">+100</span>
+            </div>
+            <div class="milestone-row">
+              <span>Current Streak</span>
+              <span class="highlight" id="result-streak">4</span>
+            </div>
+            <div class="milestone-row">
+              <span>Level</span>
+              <span id="result-final-level">Level 5</span>
+            </div>
+          </div>
+
+          <div class="gameover-actions">
+            <button id="btn-next" class="btn btn-primary"><span class="btn-text">PLAY NEXT WORD</span><span class="btn-shine"></span></button>
+            <button id="btn-menu" class="btn btn-ghost">BACK TO MENU</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Nav -->
+    <div class="navigation-bar"><div class="nav-pill"></div></div>
+  </div>
+
+  <script src="words.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
